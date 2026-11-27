@@ -1,0 +1,1405 @@
+/*                                           PL/SQL                                                  */
+=======
+PL/SQL stands for Procedural and Structured Query Language.
+
+It is a extension of SQL and having following features.
+
+1) We can achieve programming features like control statements, LOOPS and etc.
+
+2) It will reduce network traffic.
+
+3) We can display our error messages by using the concept of exception handling.
+
+4) We can perform related operations by using the concept of triggers.
+
+5) It will compile and store PL/SQL program permanent to database for repeated execution.
+
+
+PL/SQL block
+============
+A PL/SQL program is also known as PL/SQL block.
+
+syntax:
+-------
+	DECLARE 
+	-
+	-	-- Declaration section
+	-
+	BEGIN
+	-
+	-	-- Executable section
+	-
+	EXCEPTION
+	-
+	-	-- Exception section 
+	-
+	END;
+	/
+
+Declaration section
+--------------------
+A declaration section is used to declare variables, exceptions , cursors and etc.
+It is optional section.
+
+Executable section
+-----------------
+A executable section contains lines of code which are used to complete a table.
+It is a mandatory section. 
+
+Exception section 
+-----------------
+A exception section contains lines of code which are executed when exception is raised.
+It is a optional section.
+
+To see the output in PL/SQL we need to use below command.
+ex:
+	SQL> set    serveroutput  on
+
+Q)Write a PL/SQL program to display Hello World?
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Hello World');
+END;
+/
+
+Here DBMS_OUTPUT is a package name.
+Here PUT_LINE is a procedure name.
+Here '/' is used to submit the PL/SQL block into database.
+
+
+Q) Write a PL/SQL program to perform sum of two numbers?
+
+DECLARE 
+A number;   
+B number;
+C number;
+BEGIN
+A := 10;
+B := 20;
+C := A+B;
+DBMS_OUTPUT.PUT_LINE(C);
+END;
+/
+
+Declaration and Initialization using single line.
+
+
+ex:
+
+DECLARE 
+A number:=10;
+B number:=20;
+C number:=A+B;
+BEGIN
+DBMS_OUTPUT.PUT_LINE(C);
+END;
+/
+
+Using '&' symbol we can provide dynamic values.
+
+ex:
+
+DECLARE
+A number;
+B number;
+C number;
+BEGIN
+A := &a;
+B := &b;
+C := A+B;
+DBMS_OUTPUT.PUT_LINE('sum of two numbers is ='||C);
+END;
+/
+
+In PL/SQL , DML operations are allowed.
+insert the data
+---------------
+
+ex:
+
+DECLARE 
+L_Sno number(3);
+L_Sname varchar2(10);
+L_Sadd varchar2(12);
+BEGIN
+L_Sno := &Sno;
+L_Sname := '&Sname';
+L_Sadd := '&Sadd';
+insert into student values(L_Sno ,L_Sname,L_Sadd);
+DBMS_OUTPUT.PUT_LINE('Record Inserted');
+END;
+/
+
+Write a PL/SQL program to accept student number and update student name ?
+
+DECLARE 
+L_Sno number(3);
+BEGIN
+L_Sno := &Sno;
+update student set sname='shrikanth' where Sno=L_Sno;
+DBMS_OUTPUT.PUT_LINE('Record Updated');
+END;
+/
+
+
+Q) Write a PL/SQL program to accept student number and delete the record?
+
+DECLARE 
+L_Sno number(3);
+BEGIN
+L_Sno := &Sno;
+delete from student where Sno=L_Sno;
+DBMS_OUTPUT.PUT_LINE('Record Deleted');
+END;
+/
+
+In PL/SQL , DRL operations are allowed.
+
+If we perform select command in PL/SQL then we need to use "into" clause.
+
+
+Q) Write a PL/SQL program to display employee name whose employee id is 201?
+
+DECLARE 
+L_Ename varchar2(10);
+BEGIN
+select ename into L_Ename from emp where eid=201;
+DBMS_OUTPUT.PUT_LINE(L_Ename);
+END;
+/
+
+
+Q) Write a PL/SQL program to display employee name, employee salary based on employee id?
+
+DECLARE 
+L_Eid  number(3);
+L_Ename varchar2(10);
+L_Esal number(10,2);
+BEGIN
+L_Eid := &eid;
+select ename,esal into L_Ename,L_Esal from emp where eid=L_Eid;
+DBMS_OUTPUT.PUT_LINE(L_Ename||' '||L_Esal);
+END;
+/
+
+Percentage(%) TYPE Attribute
+=============================
+It is used to declare a local variable with respect to a column type.
+
+syntax:
+	variable_name   table_name.column_name%TYPE;
+
+Q) Write a PL/SQL program to display employee name, employee salary based on employee id?
+
+DECLARE 
+L_Eid  emp.eid%TYPE;
+L_Ename emp.ename%TYPE;
+L_Esal  emp.esal%TYPE;
+BEGIN
+L_Eid := &eid;
+select ename,esal into L_Ename,L_Esal from emp where eid=L_Eid;
+DBMS_OUTPUT.PUT_LINE(L_Ename||' '||L_Esal);
+END;
+/
+
+
+Percentage(&) ROWTYPE attribute
+===============================
+It is used to declare a local variable which holds complete row a table.
+
+ROWTYPE variable can't display directly.
+
+We can access ROWTYPE variables values by using variable_name.column_name.
+
+syntax:
+	variable_name   table_name%ROWTYPE;
+
+
+
+Q)Write a PL/SQL to display employee information whose employee id is 205?
+
+DECLARE 
+A  emp%ROWTYPE;
+BEGIN
+select * into A from emp where eid=205;
+DBMS_OUTPUT.PUT_LINE(A.eid||' '||A.ename||' '||A.esal||' '||A.deptno||' '||A.comm||' '||A.job);
+END;
+/
+		 
+
+Q)Write a PL/SQL to display employee information based on employee id?
+
+DECLARE 
+L_Eid emp.eid%TYPE;
+A  emp%ROWTYPE;
+BEGIN
+L_Eid := &eid;
+select * into A from emp where eid=L_Eid;
+DBMS_OUTPUT.PUT_LINE(A.eid||' '||A.ename||' '||A.esal||' '||A.deptno||' '||A.comm||' '||A.job);
+END;
+/
+
+To see the output in PL/SQL we need to use below command.
+ex:
+	SQL> set   serveroutput  on 
+
+
+Control Statements
+===================
+We have three types of control statements in PL/SQL.
+
+1) IF THEN 
+
+2) IF THEN ELSE 
+
+3) IF THEN ELSIF 
+
+1) IF THEN 
+----------
+It will evalute the code only if our condition is true.
+
+ex:
+----
+	DECLARE 
+	A number:=5;
+	BEGIN
+	DBMS_OUTPUT.PUT_LINE('welcome');
+
+	IF A>2 THEN
+	DBMS_OUTPUT.PUT_LINE('It is greatest');
+	END IF;
+	
+	DBMS_OUTPUT.PUT_LINE('thankyou');
+	END;
+	/
+	o/p:
+		welcome
+		It is greatest
+		thankyou 
+
+
+ex:2
+----
+	DECLARE 
+	A number:=5;
+	BEGIN
+	DBMS_OUTPUT.PUT_LINE('welcome');
+
+	IF A>20 THEN
+	DBMS_OUTPUT.PUT_LINE('It is greatest');
+	END IF;
+	
+	DBMS_OUTPUT.PUT_LINE('thankyou');
+	END;
+	/
+	o/p:
+		welcome
+		thankyou 
+
+
+2) IF THEN ELSE 
+----------------
+It will evalute the code either our condition is true or false.
+
+ex:
+---
+	DECLARE 
+	A number:=5;
+	BEGIN
+	DBMS_OUTPUT.PUT_LINE('welcome');
+
+	IF A>0 THEN 
+	DBMS_OUTPUT.PUT_LINE('It is positive');
+	ELSE
+	DBMS_OUTPUT.PUT_LINE('It is negative');
+	END IF;
+
+	DBMS_OUTPUT.PUT_LINE('thankyou');
+	END;
+	/	
+	o/p:
+		welcome
+		It is positive
+		thankyou
+–
+ex:2
+---
+	DECLARE 
+	A number:=-5;
+	BEGIN
+	DBMS_OUTPUT.PUT_LINE('welcome');
+
+	IF A>0 THEN 
+	DBMS_OUTPUT.PUT_LINE('It is positive');
+	ELSE
+	DBMS_OUTPUT.PUT_LINE('It is negative');
+	END IF;
+
+	DBMS_OUTPUT.PUT_LINE('thankyou');
+	END;
+	/
+	o/p:
+		welcome 
+		IT is negative
+		thankyou
+
+3) IF THEN ELSIF
+------------------
+It will evalute the code based on multiple conditions.
+
+ex:
+	DECLARE 
+	opt number(3);
+	BEGIN
+	opt:=&opt;
+	
+	IF opt=100 THEN 
+	DBMS_OUTPUT.PUT_LINE('It is police number');
+	ELSIF opt=103 THEN 
+	DBMS_OUTPUT.PUT_LINE('It is enquiry number');
+	ELSIF opt=108 THEN 
+	DBMS_OUTPUT.PUT_LINE('It is emergency number');
+	ELSE
+	DBMS_OUTPUT.PUT_LINE('Invalid option');
+	END IF;
+
+	END;
+	/
+
+LOOPS
+=====
+We have three types of loops in PL/SQL.
+
+1) Simple Loop 
+
+2) While Loop
+
+3) For Loop 
+
+1) Simple Loop 
+---------------
+It will evalute the code untill our condition is true.
+
+ex:
+	DECLARE 
+	A number:=1;
+	BEGIN
+	DBMS_OUTPUT.PUT_LINE('welcome');
+
+	LOOP
+	DBMS_OUTPUT.PUT_LINE('Hello');
+	EXIT WHEN A=8;
+	A:=A+1;
+	END LOOP;
+
+	DBMS_OUTPUT.PUT_LINE('thankyou');
+	END;
+	/
+	o/p:
+		welcome	
+		Hello
+		Hello
+		Hello
+		Hello
+		thankyou
+	
+
+Q) Write a PL/SQL program to display 10 natural numbers?
+
+	DECLARE 
+	A number:=1; 
+	BEGIN
+	
+	LOOP
+	DBMS_OUTPUT.PUT_LINE(A);
+	EXIT WHEN A=10;
+	A:=A+1;
+	END LOOP;
+
+	END;
+	/
+
+
+2) While Loop
+--------------
+It will evalute the code untill our condition is true.
+
+ex:
+	DECLARE 
+	A number:=1;
+	BEGIN
+	DBMS_OUTPUT.PUT_LINE('welcome');
+
+	while A<=4 LOOP 
+	DBMS_OUTPUT.PUT_LINE('Hello');
+	A:=A+1;
+	END LOOP;
+
+	DBMS_OUTPUT.PUT_LINE('thankyou');
+	END;
+	/
+
+Q) Write a PL/SQL program to display 10 naturals in descending order?
+
+	DECLARE 
+	A number:=10; 
+	BEGIN
+	
+	WHILE A>=1 LOOP
+	DBMS_OUTPUT.PUT_LINE(A);
+	A:=A-1;
+	END LOOP;
+	
+	END;
+	/ 
+	
+
+3) For Loop 
+------------
+It will evalute the code untill our condition is true.
+
+ex:
+	DECLARE
+	A number;
+	BEGIN
+	DBMS_OUTPUT.PUT_LINE('welcome');
+
+	FOR A IN 1 .. 4 LOOP
+	DBMS_OUTPUT.PUT_LINE('Hello');
+	END LOOP;
+
+	DBMS_OUTPUT.PUT_LINE('thankyou');
+	END;
+	/
+	o/p:
+		welcome
+		Hello
+		Hello
+		Hello
+		Hello
+		Thankyou	
+
+
+Q) Write a PL/SQL program to display multiplicate table of a given number?
+
+	DECLARE 
+	I number:=1;
+	N number;
+	BEGIN
+	N:=&n;
+	FOR I IN 1 .. 10 LOOP	
+	DBMS_OUTPUT.PUT_LINE(N||' * '||I||' = '||N*I);
+	END LOOP;
+	END;
+	/
+
+
+Exceptions 
+===========
+Runtime errors are called exceptions.
+
+We have two types of exceptions in PL/SQL.
+
+1) Predefined Exceptions 
+
+2) Userdefined Exceptions 
+
+
+1) Predefined Exceptions 
+------------------------
+Built-In exceptions are called predefined exceptions.
+
+We have following list of predefined exceptions.
+
+i) NO_DATA_FOUND Exception 
+
+ii) TOO_MANY_ROWS Exception 
+
+iii) VALUE_ERROR Exception 
+
+iv) ZERO_DIVIDE Exception 
+
+v) DUP_VAL_ON_INDEX Exception 
+
+vi) OTHERS 
+
+i) NO_DATA_FOUND
+-----------------
+This exception will occur when select statement does not return any record.
+
+ex:
+	DECLARE 
+	L_Ename  emp.ename%TYPE; 
+	BEGIN
+	select ename into L_Ename from emp where eid=209;
+	DBMS_OUTPUT.PUT_LINE(L_Ename);
+	EXCEPTION 
+	WHEN NO_DATA_FOUND THEN
+	DBMS_OUTPUT.PUT_LINE('Please check employee id');
+	END;
+	/
+
+ex2
+-----
+
+	DECLARE 
+	L_Ename  emp.ename%TYPE; 
+	BEGIN
+	select ename into L_Ename from emp where eid=208;
+	DBMS_OUTPUT.PUT_LINE(L_Ename);
+	EXCEPTION 
+	WHEN NO_DATA_FOUND THEN
+	DBMS_OUTPUT.PUT_LINE('Please check employee id');
+	END;
+	/
+
+
+
+ii) TOO_MANY_ROWS
+-----------------
+This exception will raise when select statement returns more then one row.
+
+ex:
+	DECLARE 
+	L_Ename  emp.ename%TYPE; 
+	BEGIN
+	select ename into L_Ename from emp where deptno=10;
+	DBMS_OUTPUT.PUT_LINE(L_Ename);
+	EXCEPTION 
+	WHEN TOO_MANY_ROWS THEN
+	DBMS_OUTPUT.PUT_LINE('select stmt returns more then one row');
+	END;
+	/	
+
+
+iii) VALUE_ERROR 
+-----------------
+This exception will raise when there is a mismatch with datatype or size.
+
+ex:1
+-----
+	DECLARE 
+	A number(3);
+	BEGIN
+	A:=123456;
+	DBMS_OUTPUT.PUT_LINE(A);
+	EXCEPTION 
+	WHEN VALUE_ERROR THEN 
+	DBMS_OUTPUT.PUT_LINE('Please check the size');
+	END;
+	/
+
+ex:2
+----
+	DECLARE 
+	L_Esal emp.esal%TYPE; 
+	BEGIN
+	select ename into L_Esal from emp where eid=201;
+	DBMS_OUTPUT.PUT_LINE(L_Esal);
+	EXCEPTION 
+	WHEN VALUE_ERROR THEN
+	DBMS_OUTPUT.PUT_LINE('Please check the datatype');
+	END;
+	/
+
+ex3
+---
+DECLARE 
+	A number(3);
+	BEGIN
+	A:=123;
+	DBMS_OUTPUT.PUT_LINE(A);
+	EXCEPTION 
+	WHEN VALUE_ERROR THEN 
+	DBMS_OUTPUT.PUT_LINE('Please check the size');
+	END;
+	/
+
+
+iv) ZERO_DIVIDE
+----------------
+This exception will raise when we are trying to divide a number with zero.
+
+ex:
+	DECLARE 
+	A number;
+	BEGIN
+	A:=10/0;
+	DBMS_OUTPUT.PUT_LINE(A);
+	EXCEPTION
+	WHEN ZERO_DIVIDE THEN 
+	DBMS_OUTPUT.PUT_LINE('Dont divide by zero ');
+	END;
+	/
+
+ex2
+---
+
+	DECLARE 
+	A number;
+	BEGIN
+	A:=10/2;
+	DBMS_OUTPUT.PUT_LINE(A);
+	EXCEPTION
+	WHEN ZERO_DIVIDE THEN 
+	DBMS_OUTPUT.PUT_LINE('Dont divide by zero ');
+	END;
+	/
+
+
+v) DUP_VAL_ON_INDEX
+----------------------
+This exception will raise when are trying to insert duplicate value in a primary key.
+
+ex:1
+---
+	alter table student add primary key (sid);
+
+	BEGIN
+	insert into student values(101,'jose','florida');
+	DBMS_OUTPUT.PUT_LINE('Record inserted');
+	EXCEPTION 
+	WHEN DUP_VAL_ON_INDEX THEN 
+	DBMS_OUTPUT.PUT_LINE('Duplicate records not allowed');
+	END;
+	/
+ex2
+---
+        BEGIN
+	insert into student values(104,'jose','florida');
+	DBMS_OUTPUT.PUT_LINE('Record inserted');
+	EXCEPTION 
+	WHEN DUP_VAL_ON_INDEX THEN 
+	DBMS_OUTPUT.PUT_LINE('Duplicate records not allowed');
+	END;
+	/
+
+	
+
+vi) OTHERS
+-------------
+It is a universal angular exception which handles all types of exceptions.
+
+ex:
+
+	DECLARE 
+	L_Ename  emp.ename%TYPE; 
+	BEGIN
+	select ename into L_Ename from emp where eid=209;
+	DBMS_OUTPUT.PUT_LINE(L_Ename);
+	EXCEPTION 
+	WHEN OTHERS THEN
+	DBMS_OUTPUT.PUT_LINE('Please check employee id');
+	END;
+	/
+
+2) Userdefined Exceptions 
+--------------------------
+Exceptions are created by the user are called userdefined exceptions.
+
+
+steps to develop user defined exceptions
+----------------------------------------
+step1:
+	Declare the exception 
+
+step2:
+	Raise the exception 
+
+step3:
+	Handle the exception 
+
+ex:
+---
+	DECLARE 
+	A number:=5000; 
+	MY_EX Exception;
+	BEGIN
+
+	IF A>2000 THEN 
+	RAISE MY_EX;
+	END IF;
+	DBMS_OUTPUT.PUT_LINE(A);
+	
+	EXCEPTION
+	WHEN  MY_EX THEN 
+	DBMS_OUTPUT.PUT_LINE('Number is too large');
+	END;
+	/
+
+
+Cursors
+========
+Cursor is a memory location which is used to use run SQL commands.
+
+We have two types of cursors.
+
+1) Implicit cursor
+
+2) Explicit cursor
+
+1) Implicit cursor
+------------------
+All the activities related to cursor like opening the cursor, processing the cursor and closing the cursor which is done automatically is called implicit cursor.
+
+We have four types of implicit cursor attributes.
+
+i) SQL%ISOPEN 
+------------
+	It is a boolean attribute value which always returns false.
+
+ii) SQL%FOUND
+-------------
+	It is a boolean attribute which returns true if SQL command is success and 
+	returns false if SQL command is failed.
+
+iii) SQL%NOTFOUND
+---------------
+	It is completely inverse of SQL%FOUND.
+	
+	It is a boolean attribute which returns false if SQL command is success and 
+	returns true if SQL command is failed.
+
+iv) SQL%ROWCOUNT
+---------------
+	It will return number of records effected in a database table.
+
+
+To see the output in PL/SQL we need to use below command.
+ex:
+	SQL> set serveroutput on
+
+
+SQL%ISOPEN
+-----------
+	BEGIN
+	IF  SQL%ISOPEN THEN 
+	DBMS_OUTPUT.PUT_LINE('Cursor is open');
+	ELSE
+	DBMS_OUTPUT.PUT_LINE('Cursor is closed');
+	END IF;
+	END;
+	/	
+
+SQL%FOUND
+----------
+	BEGIN
+	update student set sname='rani' where sno=101;
+	IF  SQL%FOUND THEN 
+	DBMS_OUTPUT.PUT_LINE('Record Updated');
+	ELSE
+	DBMS_OUTPUT.PUT_LINE('Record Not Updated');
+	END IF;
+	END;
+	/
+
+
+SQL%NOTFOUND
+----------
+	BEGIN
+	update student set sname='rani' where sno=105;
+	IF  SQL%NOTFOUND THEN 
+	DBMS_OUTPUT.PUT_LINE('Record Updated');
+	ELSE
+	DBMS_OUTPUT.PUT_LINE('Record Not Updated');
+	END IF;
+	END;
+	/
+
+SQL%ROWCOUNT
+-----------
+	BEGIN
+	update student set sname='raja';
+	DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT||' Records updated');
+	END;
+	/
+
+2) Explicit cursor
+------------------
+All the activities related to cursor like open the cursor, processing the cursor and closing the cursor which is done by a programmer is called explicit cursor.
+
+We will use explicit cursor when select statement returns more then one row.
+
+We have four types of explicit cursor attributes.
+
+i) %ISOPEN 
+---------
+	It is a boolean attribute which returns true if cursor is opened and returns false 
+	if cursor is closed.
+
+ii) %FOUND
+----------
+	It is a boolean attribute which returns true if SQL command is success and returns false
+	if SQL command is failed.
+
+iii) %NOTFOUND 
+-------------
+	It is a boolean attribute which returns false if SQL command is success and returns true
+	if SQL command is failed.
+
+iv) %ROWCOUNT 
+----------
+	It will return number of records effected in a database table.
+
+Steps to work with explicit cursor
+---------------------------------
+step1:
+	Declare the cursor
+	ex:
+		CURSOR <cursor_name> is select stmt;
+step2:
+	Open the cursor 
+	ex:
+		OPEN  <cursor_name>;
+step3:
+	Fetch the data from cursor to local variables
+	ex:
+		FETCH <cursor_name> into <variables>;
+step4:
+	Close the cursor 
+	ex:
+		CLOSE <cursor_name>;
+
+
+Q) Write a PL/SQL program to display employee names from emp table?
+
+	DECLARE 
+	CURSOR C1 is select ename from emp;
+	L_ename emp.ename%TYPE;
+	BEGIN
+	OPEN C1;
+	LOOP
+	FETCH C1 into L_ename;
+	DBMS_OUTPUT.PUT_LINE(L_ename);
+	EXIT WHEN C1%NOTFOUND;
+	END LOOP;
+	CLOSE C1;
+	END;
+	/
+
+
+Q)Write a PL/SQL program to display employee id , employee name and employee salary from emp table?
+
+	DECLARE 
+	CURSOR C2 is select eid,ename,esal from emp;
+	L_eid emp.eid%TYPE;
+	L_ename emp.ename%TYPE;
+	L_esal emp.esal%TYPE;
+	BEGIN
+	OPEN C2;
+	LOOP
+	FETCH C2 into L_eid,L_ename,L_esal;
+	DBMS_OUTPUT.PUT_LINE(L_eid||' '||L_ename||' '||L_esal);
+	EXIT WHEN C2%NOTFOUND;
+	END LOOP;
+	CLOSE C2;
+	END;
+	/
+
+Q) Write a PL/SQL program to display employees information emp table?
+
+	DECLARE
+	CURSOR C3 is select * from emp;
+	A emp%ROWTYPE;
+	BEGIN
+	OPEN C3;
+	LOOP
+	FETCH C3 into A;
+DBMS_OUTPUT.PUT_LINE(A.eid||' '||A.ename||' '||A.esal||' '||A.deptno||' '||A.job||' '||A.comm);
+	EXIT WHEN C3%NOTFOUND;
+	END LOOP;
+	CLOSE C3;
+	END;
+	/
+
+
+ex:
+	DECLARE
+	CURSOR C4 is select e.eid,e.ename,d.dname,d.dloc from emp e , dept d where 
+				(e.deptno=d.deptno);
+	L_eid emp.eid%TYPE;
+	L_ename emp.ename%TYPE;
+	L_dname dept.dname%TYPE;
+	L_dloc dept.dloc%TYPE;
+
+	BEGIN
+	OPEN C4;
+	LOOP
+	FETCH C4 into L_eid,L_ename,L_dname,L_dloc;
+	DBMS_OUTPUT.PUT_LINE(L_eid||' '||L_ename||' '||L_dname||' '||L_dloc);
+	EXIT WHEN C4%NOTFOUND;
+	END LOOP;
+	CLOSE C4;
+	END;
+	/
+
+
+
+Procedures
+==========
+A procedure is a named PL/SQL block which compiled and execute in database for repeated execution.
+
+It is also known as stored PL/SQL procedures.
+
+syntax:
+	create or replace procedure <procedure_name>
+	is
+	begin
+	-
+	-
+	-
+	END;
+	/
+
+Q) Write a procedure to display Hello World?
+
+
+	create or replace procedure p1
+	is
+	begin
+	DBMS_OUTPUT.PUT_LINE('Hello World');
+	END;
+	/
+
+	To execute the procedure we need to use below command.
+	ex:
+		SQL> exec  p1;
+
+Every procedure may contains three parameters.
+
+1) IN parameter 
+
+2) OUT parameter 
+
+3) IN OUT parameter 
+
+
+1) IN parameter 
+------------------
+It will accept the values from the user.
+
+
+Q) Write a procedure to perform sum of two numbers?
+
+	create or replace procedure sum(A IN number,B IN number)
+	is
+	C number;
+	begin
+	C:=A+B;
+	DBMS_OUTPUT.PUT_LINE('sum of two numbers is ='||C);
+	END;
+	/
+	
+	We can execute the procedure by using below command.
+	ex:
+		SQL> exec  sum(10,20);	
+
+
+Using procedures we can perform DML operations.
+
+Q) Write a procedure to update student name based on student number?
+
+	create or replace procedure update_name(L_sno IN student.sno%TYPE)
+	is
+	begin
+	update student set sname='rani' where sno=L_sno;
+	DBMS_OUTPUT.PUT_LINE('Record updated');
+	END;
+	/
+
+	To execute the procedure we need to use below command.
+	ex:
+		SQL> exec  update_name(101);
+
+
+
+
+Q) Write a procedure to delete student record based on student number?
+
+	create or replace procedure delete_record(L_sno IN student.sno%TYPE)
+	is
+	begin
+	delete from student where sno=L_sno;
+	DBMS_OUTPUT.PUT_LINE('Record deleted');
+	END;
+	/
+
+	To execute the procedure we need to use below command.
+	ex:
+		exec  delete_record(102);
+
+Too see the output in PL/SQL we need to use below command.
+ex:
+	SQL> set serveroutput  on
+
+
+2) OUT parameter
+================
+It will return the output to the user.
+
+
+Q) Write a procedure to perform sum of two numbers and return sum?
+
+	create or replace procedure ret_sum(A IN number,B IN number,C OUT number)
+	is
+	begin
+	C:=A+B;
+	END;
+	/
+
+Steps to call a procedure having OUT parameter
+-----------------------------------------------
+step1:
+	Declare a bind variable
+	ex:
+		variable N number;
+step2:
+	Execute the procedure 
+	ex:
+		exec ret_sum(10,20,:N);
+
+step3:
+	Print a bind variable 
+	ex:
+		print N;
+
+
+3) IN OUT parameter
+------------------
+It is used to accept and return a value from/to the user.
+
+
+Q) Write a procedure to return square of a given number?
+
+
+	create or replace procedure ret_square(A IN OUT number)
+	is
+	begin
+	A := A*A;
+	END;
+	/
+
+Steps to call a procedure having IN OUT parameter
+-------------------------------------------------
+step1:
+	Declare a bind variable 
+	ex:
+		variable N number;
+
+step2:
+	Initialize the bind variable 
+	ex:
+		BEGIN
+		:N := 5;
+		END;
+		/
+
+step3:
+	Execute the procedure 
+	ex:
+		exec ret_square(:N);
+
+step4:
+	Print a bind variable 
+	ex:
+		print N;
+
+
+Q) Write a query to see the list of procedures present in database?
+
+	select object_name from user_objects where object_type='PROCEDURE';
+
+
+Q) Write a query to see the source code of a procedure?
+
+	select text from user_source where name='P1';
+
+
+Q) Write a query to drop the procedure?
+
+	drop procedure p1;
+	drop procedure ret_sum;
+	drop procedure ret_square;
+
+
+
+
+
+PL/SQL functions
+=================
+It is a named PL/SQL block which must and should returns a value.
+
+syntax:
+	create or replace function <function_name>
+	return datatype
+	is
+	begin
+	-
+	-
+	-
+	end;
+	/
+
+
+Q) Write a PL/SQL function to return sum of two numbers?
+
+	create or replace function f1(A number,B number)
+	return  number
+	is
+	C number;
+	begin
+	C:=A+B;
+	return C;
+	END;
+	/
+
+	To execute the function we need to use below command.
+	ex:
+		select f1(10,20) from dual;
+		select f1(10,20) as SUM from dual;
+
+
+Q) Write a PL/SQL function to accept one salary then find out 10% of tax?
+
+	create or replace function f2(SAL number)
+	return number
+	is
+	TAX number;
+	begin
+	TAX := SAL*10/100;
+	return TAX;
+	END;
+	/
+	To execute the function we need to use below command.
+	ex:
+		select f2(10000) from dual;
+		select eid,ename,esal,f2(esal) as TAX from emp;
+
+Note:
+----
+	In Functions DML operations are not allowed.
+
+Q) Write a query to see the list of functions present in database?
+	
+	select object_name from user_objects where object_type='FUNCTION';
+
+
+Q) Write a query to see the source code of a function?
+
+	select text from user_source where name='F1';
+
+Q) Write a query to drop the function?
+
+	drop function f1;
+	drop function f2;
+
+
+Q) What is the difference between procedures and functions?
+
+Procedures 					Functions
+----------					----------
+Procedure may or may not returns a value.	Function always returns a value.
+
+DML operations are allowed.			DML operations are not allowed.
+
+Can't be invoked by using select stmt.		Can be invoked by using select stmt.
+
+
+
+Packages
+=========
+A package is a collection of logical related sub programs.
+
+PL/SQL procedures and functions are called logical related sub programs.
+
+Package creation involved in two steps.
+
+1) Package specification 
+---------------------
+	It contains declaration of logical related sub programs.
+
+2) Package body 
+--------------
+	It contains definition of logical related sub programs.
+
+ex:
+---
+
+package specification 
+--------------------
+create or replace package pkg1 
+is
+procedure sum(A IN number,B IN number);
+end pkg1;
+/
+
+	
+package body 
+------------
+create or replace package body pkg1
+is
+procedure sum(A IN number,B IN number)
+is
+C number;
+begin
+C:=A+B;
+DBMS_OUTPUT.PUT_LINE(C);
+END;
+end pkg1;
+/
+
+To call the procedure we need to use below command.
+ex:
+	exec  pkg1.sum(10,40);
+
+
+ex:
+---
+package specification 
+---------------------
+create or replace package pkg2
+is
+function ret_fun(A number,B number)
+return number;
+end pkg2;
+/
+
+package body
+-----------
+create or replace package body pkg2
+is
+function ret_fun(A number,B number)
+return number
+is
+C number;
+BEGIN
+C:=A+B;
+return C;
+END;
+end pkg2;
+/
+
+To call the function we need to use below command.
+ex:
+	select  pkg2.ret_fun(10,20) from dual;
+
+
+Q) Write a query to see the list of packages present in database?
+
+	select object_name from user_objects where object_type='PACKAGE';
+
+
+
+Q) Write a query to see the source code of a package?
+
+	select text from user_source where name='PKG1';
+
+Q) Write a query to drop the package?
+
+	drop package body pkg1;
+	drop package pkg1;
+
+	drop package body pkg2;
+	drop package pkg2;	
+
+
+Triggers
+=========
+Trigger is a PL/SQL block which is executed based on event.
+
+Insert, Update and Delete are trigger events.
+
+Before, After and Insteadof are the timings of trigger.
+
+syntax:
+	create or replace trigger <trigger_name> <timing> <event> ON <object>
+	begin
+	-
+	-
+	-
+	end;
+	/
+
+ex:
+---
+	create or replace trigger trg1 after insert ON student
+	begin
+	DBMS_OUTPUT.PUT_LINE('Thank you for inserting !!!!');
+	END;
+	/
+
+	select * from student;
+
+	insert into student values(104,'ramana','vizag'); // trigger will execute 
+
+
+Trigger can be created for multiple events also.
+ex:
+	
+	create or replace trigger trg2 before insert OR update OR delete ON student
+	begin
+
+	IF inserting THEN
+	DBMS_OUTPUT.PUT_LINE('Thank you for inserting!!');
+	ELSIF updating THEN 
+	DBMS_OUTPUT.PUT_LINE('Thank you for updating!!');
+	ELSE
+	DBMS_OUTPUT.PUT_LINE('Thank you for deleting!!');
+	END IF;
+
+	END;
+	/
+	select * from student; // no trigger 
+	
+	insert into student values(105,'ramulu','pune');
+	update student set sname='rani' where sno=104;
+	delete from student where sno=104;
+
+Triggers are categories into two types.
+
+1) Statement level trigger 
+-------------------------
+In statement level trigger, trigger will execute only for one time irrespective of number of records effected in a database table.
+
+By default every trigger is a statement level trigger.
+
+ex:
+	create or replace trigger trg3 after delete on student
+	begin
+	DBMS_OUTPUT.PUT_LINE('Deleted!!');
+	END;
+	/	
+	delete from student; // trigger will execute only for one time.
+
+2) Row level trigger 
+----------------------
+In row level trigger, trigger will execute irrespective of number of records effected in a database table.
+
+To create row level trigger we need to use "FOR EACH ROW" clause.
+
+ex:
+	create or replace trigger trg4 after delete on student FOR EACH ROW
+	begin
+	DBMS_OUTPUT.PUT_LINE('Deleted!!');
+	END;
+	/	
+	delete from student; // trigger will execute here multiple times
+
+
+
+Q) Write a query to see the list of triggers present in database?
+
+	select object_name from user_objects where object_type='TRIGGER';
+
+
+Q) Write a query to see the source code of a trigger?
+
+	select text from user_source where name='TRG4';
+
+
+Q) Write a query to drop the trigger from database?
+
+	drop trigger trg1;
+	drop trigger trg2;
+	drop trigger trg3;
+	drop trigger trg4;
